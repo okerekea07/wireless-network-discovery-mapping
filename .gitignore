@@ -1,0 +1,4 @@
+*.kml
+*.kmz
+raw/
+.DS_Store
