@@ -54,7 +54,17 @@ WPA2 represented approximately 88.4% of the observations included in the analysi
 
 - [Collection and mapping methodology](docs/methodology.md)
 - [Wireless security map key](docs/map-key.md)
+- [Anonymized wireless observations (CSV)](data/wireless-observations-anonymized.csv)
 - [Aggregate security data](data/security-summary.csv)
+- [Public data dictionary](docs/data-dictionary.md)
+- [Data anonymization and map preparation](docs/data-anonymization.md)
+- [Anonymized map](maps/security-map-anonymized.svg)
 - [References](references.md)
 
-The original Lab 5 report contains screenshots of the WiGLE installation, active scan, export interface, Google Earth map and CSV review. Original screenshots containing location or network information, the raw CSV exports and the original KML map are withheld pending privacy review.
+## Public map and privacy
+
+![Anonymized relative survey grid](maps/security-map-anonymized.svg)
+
+The public map is derived from the original filtered Google Earth KML. It shows security counts within coarse relative cells, without individual access point locations, satellite imagery or identifiable coordinates. The original lab used colored placemarks in Google Earth Pro; this is a separate privacy-conscious visualization, not the original map.
+
+The public CSV contains one record for each of the 242 unique named BSSIDs. Actual SSIDs and MAC addresses have been replaced with anonymous identifiers to protect nearby network owners. Channel, frequency, RSSI and security classification are retained. The original data and KML are kept private. Screenshots showing original location or network information remain unpublished.
