@@ -1,37 +1,77 @@
 # Collection and Mapping Methodology
 
-## 1. Collect observations
+## 1. WiGLE setup and initial scan
 
-I used an Android smartphone with WiGLE and enabled Wi-Fi scanning and GPS location services. During the walk, the application recorded nearby wireless observations and approximate geographic positions.
+I used an Android smartphone to install the WiGLE WiFi Wardriving application. I enabled Wi-Fi scanning and GPS location services so that observations could be associated with approximate geographic positions.
 
-## 2. Export the data
+**Figure 1a – WiGLE installation:** The original report shows the WiGLE application in Google Play, confirming the application used for the project.
 
-I exported both CSV and KML files from WiGLE. The CSV included network names, identifiers, reported authentication modes, channels, frequencies, signal strength and geographic information. The KML was used for visualization in Google Earth Pro.
+**Figure 1b – Beginning scan:** The WiGLE scanning interface displays detected wireless networks and location information. I used the application while walking through the selected area to collect observations. This was passive discovery; I did not attempt to connect to or test the security of third-party networks.
 
-## 3. Organize the map
+## 2. Export the scan results
 
-I opened the KML file in Google Earth Pro. To make the map easier to interpret, I grouped the observations by reported security type and assigned colors:
+After the scan, I opened the local database section of WiGLE and exported the collected observations in two formats.
 
-| Security type | Map color |
+- CSV: Used to review network attributes and compare security types.
+- KML: Used to display the recorded geographic positions in Google Earth Pro.
+
+**Figure 2 – WiGLE database and export options:** The report shows the on-device database interface, including the CSV EXPORT RUN and KML EXPORT RUN options.
+
+The original exports are named `WigleWifi_20261004131248.csv` and `WigleWifi_20261004131304.kml`. These files contain original network identifiers and location information and remain private pending review.
+
+## 3. Create the Google Earth visualization
+
+I opened the KML file in Google Earth Pro to display the wireless access points recorded during the survey. The original map included the network names and geographic positions.
+
+To distinguish the different reported security types, I assigned colors according to the [map key](map-key.md). WPA2 was yellow, WPA3 green, WPA2/WPA3 blue, WEP orange and open networks red.
+
+**Figure 3 – Google Earth map:** The original report shows the geographic distribution of access points and the color-coded visualization. The map screenshot is not included in the public repository until its location information has been reviewed.
+
+## 4. Improve map readability
+
+The first map contained access points without identifiable SSIDs, making the display harder to interpret. I excluded those unnamed observations from the final map to reduce clutter and focus the visualization.
+
+This was a presentation and analysis decision. The original exports were preserved, while the filtered map was easier to read. Excluding unnamed SSIDs also limits the results to the observations included in the report.
+
+## 5. Review the CSV data
+
+I opened the CSV data to examine additional attributes collected by WiGLE.
+
+| Field | Purpose |
 |---|---|
-| WPA2 | Yellow |
-| WPA3 | Green |
-| WPA2/WPA3 | Blue |
-| WEP | Orange |
-| Open | Red |
+| BSSID | Identifier associated with a wireless access point or interface |
+| SSID | Wireless network name |
+| Authentication mode | Reported wireless security configuration |
+| Channel and frequency | Wireless operating channel and frequency |
+| RSSI | Received signal strength indicator |
+| Latitude and longitude | Approximate geographic position |
+| Altitude and accuracy | Additional location information |
 
-WEP was part of the map legend; the final CSV summary did not list any WEP observations. The lab report did not specify a color for OWE.
+**Figure 4 – CSV review:** The original lab report includes a spreadsheet view of the exported observations. The public repository contains the aggregate counts rather than the raw identifiers and coordinates.
 
-## 4. Address clutter and compare the data
+## 6. Compare security configurations
 
-The original map included access point names. I excluded observations without an identifiable SSID from the final map to reduce clutter. I then compared the CSV classifications using the 242 unique BSSIDs with identifiable SSIDs recorded in my report.
+The report identified 242 unique BSSIDs with identifiable SSIDs.
 
-The map helped explain geographic distribution, while the CSV provided a more detailed comparison of the wireless security configurations. Neither source alone proves that a network is vulnerable.
+| Security type | Count |
+|---|---:|
+| WPA2 | 214 |
+| WPA2/WPA3 | 11 |
+| WPA3 | 7 |
+| Open | 7 |
+| OWE | 3 |
+| Total | 242 |
 
-## 5. Results and limitations
+WPA2 was the most common reported configuration. The map helped visualize geographic distribution, while the CSV provided a way to compare network attributes and security types.
 
-WPA2 accounted for 214 of the 242 identified access points. WPA3, mixed WPA2/WPA3, open and OWE configurations accounted for the remaining observations. These counts reflect the survey and filtering criteria, not all networks in the surrounding area. An observed BSSID is not necessarily a distinct router or household.
+## 7. Limitations and lessons learned
 
-The original map and raw exports are withheld from the public repository while their location and network information is reviewed. The aggregate counts are available in [security-summary.csv](../data/security-summary.csv).
+An observed BSSID is not necessarily a separate physical router or household. The scan represents observations collected along the survey route, and GPS positions are approximate. The reported security type alone does not establish whether a network is vulnerable.
+
+I learned how to collect wireless observations, export and organize data, improve map readability and compare reported wireless security configurations.
+
+## Screenshot evidence
+
+The installation, scan and export screenshots were recovered from the original Word report. They will be embedded here once the reviewed image files are uploaded. The original map and spreadsheet screenshots are withheld pending privacy review.
 
 Source: Lab 5 – Wardriving/WLAN Infrastructure (2026).
