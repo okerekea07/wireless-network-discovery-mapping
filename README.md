@@ -4,19 +4,38 @@ Academic project | IAE-321 Applied Wireless Network Security | 2026
 
 ## Overview
 
-I used WiGLE and Google Earth Pro to examine the wireless security configurations observed during a neighborhood walk. The goal was to collect wireless network observations, organize the exported data and compare reported security types using a color-coded geographic map.
+I used WiGLE WiFi Wardriving and Google Earth Pro to examine wireless security configurations observed during a neighborhood walk. The goal was to collect wireless observations, export the data, visualize the access points geographically and compare their reported security types.
 
-## Tools
+## Equipment and tools
 
-Android smartphone, WiGLE WiFi Wardriving, GPS location services, Google Earth Pro, CSV and KML exports.
+- Android smartphone with Wi-Fi and GPS location services
+- WiGLE WiFi Wardriving
+- Google Earth Pro
+- CSV and KML exports
+- Spreadsheet software
 
-## Process
+## Project workflow
 
-1. I collected wireless observations using WiGLE while walking through the selected area.
-2. I exported the observations as CSV and KML files. The CSV contained network attributes, while the KML supported geographic visualization.
-3. I opened the KML in Google Earth Pro and organized access points using colors for reported security types.
-4. I removed access points without an identifiable SSID from the final map to reduce clutter.
-5. I compared the security classifications in the CSV and summarized the 242 unique BSSIDs with identifiable SSIDs.
+1. Installed WiGLE and enabled wireless scanning and GPS location services.
+2. Collected wireless observations while walking through the selected area.
+3. Exported the observations as CSV and KML files from the WiGLE database.
+4. Opened the KML in Google Earth Pro and organized map markers by security type.
+5. Removed unnamed access points from the final map to reduce clutter.
+6. Reviewed the CSV attributes and compared the security configurations of 242 unique BSSIDs with identifiable SSIDs.
+
+See the [technical walkthrough](docs/methodology.md) for the detailed process, original figure descriptions and limitations.
+
+## Google Earth map key
+
+| Marker | Reported security type |
+|---|---|
+| 🟡 Yellow | WPA2 |
+| 🟢 Green | WPA3 |
+| 🔵 Blue | WPA2/WPA3 |
+| 🟠 Orange | WEP |
+| 🔴 Red | Open |
+
+See the [full map key](docs/map-key.md). The original report did not specify an OWE marker color.
 
 ## Results
 
@@ -29,14 +48,13 @@ Android smartphone, WiGLE WiFi Wardriving, GPS location services, Google Earth P
 | OWE | 3 |
 | Total | 242 |
 
-WPA2 was the most common reported security configuration. Some access points supported WPA3 or transition mode. Open networks were also observed.
+WPA2 represented approximately 88.4% of the observations included in the analysis. The survey also identified networks using WPA3 and mixed WPA2/WPA3 configurations. These are reported configurations, not verified vulnerabilities.
 
-The counts refer to unique BSSIDs with identifiable SSIDs in the report, not unique households or organizations. Reported security type alone does not establish whether a network is vulnerable.
-
-## Documentation
+## Documentation and data
 
 - [Collection and mapping methodology](docs/methodology.md)
+- [Wireless security map key](docs/map-key.md)
 - [Aggregate security data](data/security-summary.csv)
 - [References](references.md)
 
-The original Google Earth map remains private pending review. Raw coordinates and third-party network identifiers are excluded from this repository.
+The original Lab 5 report contains screenshots of the WiGLE installation, active scan, export interface, Google Earth map and CSV review. Original screenshots containing location or network information, the raw CSV exports and the original KML map are withheld pending privacy review.
