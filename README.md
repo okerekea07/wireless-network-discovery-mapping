@@ -2,6 +2,8 @@
 
 Academic project | IAE-321 Applied Wireless Network Security | 2026
 
+**[Launch the interactive neighborhood map](https://okerekea07.github.io/wireless-network-discovery-mapping/maps/interactive-neighborhood.html)**
+
 ## Overview
 
 I used WiGLE WiFi Wardriving and Google Earth Pro to examine wireless security configurations observed during a neighborhood walk. The goal was to collect wireless observations, export the data, visualize the access points geographically and compare their reported security types.
