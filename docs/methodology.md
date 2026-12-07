@@ -47,7 +47,7 @@ I opened the CSV data to examine additional attributes collected by WiGLE.
 | Latitude and longitude | Approximate geographic position |
 | Altitude and accuracy | Additional location information |
 
-**Figure 4 – CSV review:** The original lab report includes a spreadsheet view of the exported observations. The public repository contains the aggregate counts rather than the raw identifiers and coordinates.
+**Figure 4 – CSV review:** The original lab report includes a spreadsheet view of the exported observations. The public repository contains aggregate counts and a pseudonymized CSV with one row per named BSSID. Raw identifiers and coordinates are withheld.
 
 ## 6. Compare security configurations
 
@@ -69,6 +69,10 @@ WPA2 was the most common reported configuration. The map helped visualize geogra
 An observed BSSID is not necessarily a separate physical router or household. The scan represents observations collected along the survey route, and GPS positions are approximate. The reported security type alone does not establish whether a network is vulnerable.
 
 I learned how to collect wireless observations, export and organize data, improve map readability and compare reported wireless security configurations.
+
+## Public data and map preparation
+
+After completing the original lab, I prepared a separate public version of the dataset and map. The public CSV replaces SSIDs and BSSIDs with arbitrary identifiers and removes exact coordinates and timestamps. The KML positions were grouped into nine relative cells to create a non-navigable visualization with no individual locations. The original files remain private. See [data anonymization](data-anonymization.md) and the [public map](../maps/security-map-anonymized.svg).
 
 ## Screenshot evidence
 
