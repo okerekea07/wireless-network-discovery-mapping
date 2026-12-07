@@ -61,6 +61,10 @@ WPA2 represented approximately 88.4% of the observations included in the analysi
 - [Anonymized map](maps/security-map-anonymized.svg)
 - [References](references.md)
 
+## Interactive neighborhood model
+
+[Open the HTML map source](maps/interactive-neighborhood.html) or [download the HTML file](https://raw.githubusercontent.com/okerekea07/wireless-network-discovery-mapping/main/maps/interactive-neighborhood.html) and open it in a web browser. The model includes all 242 anonymized access point records, clickable security-colored pins, category filters, zoom, pan and identifier search. The streets, houses and pin positions are fictional; only the technical attributes come from the lab. GitHub Pages must be enabled separately for a hosted interactive view.
+
 ## Public map and privacy
 
 ![Anonymized relative survey grid](maps/security-map-anonymized.svg)
