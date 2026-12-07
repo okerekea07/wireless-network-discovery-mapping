@@ -10,6 +10,8 @@ The original Google Earth Pro map uses the following color scheme, as documented
 | 🟠 Orange | WEP | Wired Equivalent Privacy |
 | 🔴 Red | Open | Network reported as open |
 
+The public aggregate visualization uses gray for OWE as an additional color; it does not alter the original lab legend.
+
 The map key includes WEP even though the final CSV analysis did not report any WEP access points. The report also identified three OWE observations, but did not specify a map color for OWE.
 
 The marker colors represent the reported wireless security configuration, not a verified vulnerability or an assessment of a specific household.
